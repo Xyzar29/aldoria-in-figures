@@ -61,7 +61,7 @@ export function lineChart({ labels, values, format, color = TEAL, height = 260, 
       xl += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="${MUTED}">${esc(l)}</text>`;
   });
   const last = values[values.length - 1];
-  const lastLabel = `<text x="${x(values.length - 1) - 4}" y="${y(last) - 10}" text-anchor="end" font-size="13" font-weight="700" fill="${INK}">${esc(format(last))}</text>`;
+  const lastLabel = `<text x="${x(values.length - 1) - 4}" y="${Math.max(y(last) - 10, 12)}" text-anchor="end" font-size="13" font-weight="700" fill="${INK}">${esc(format(last))}</text>`;
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Line chart, latest value ${esc(format(last))}" preserveAspectRatio="xMidYMid meet" ${id ? `id="${id}"` : ""}>${g}${path}${line}${dots}${xl}${lastLabel}</svg>`;
 }
 

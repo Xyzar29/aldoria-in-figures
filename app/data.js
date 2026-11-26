@@ -260,8 +260,9 @@ function topicOf(key) {
 
 function changeText(now, before, unit) {
   const d = now - before;
-  const pp = unit.includes("%") || unit === "years" || unit === "thousand";
-  if (pp) return (d > 0 ? "+" : "") + d.toFixed(1) + (unit.includes("%") ? " pp" : "");
+  if (unit === "years") return (d > 0 ? "+" : "") + d.toFixed(1) + " yr";
+  if (unit === "thousand") return (d > 0 ? "+" : "") + d.toFixed(1) + "k";
+  if (unit.includes("%")) return (d > 0 ? "+" : "") + d.toFixed(1) + " pp";
   const pct = (d / before) * 100;
   return (pct > 0 ? "+" : "") + pct.toFixed(1) + "%";
 }
